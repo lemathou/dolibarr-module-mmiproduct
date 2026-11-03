@@ -81,7 +81,7 @@ class InterfaceProduct_Fournisseur extends DolibarrTriggers
 			case 'SUPPLIER_PRODUCT_BUYPRICE_CREATE':
 			case 'SUPPLIER_PRODUCT_BUYPRICE_MODIFY':
 			case 'SUPPLIER_PRODUCT_BUYPRICE_DELETE':
-				if (getDolGlobalInt('MMI_PRODUCT_PRODUCT_DEFAULT_SUPPLIER_UPDATE', 0) == 0)
+				if (getDolGlobalInt('MMI_PRODUCT_PRODUCT_DEFAULT_SUPPLIER_UPDATE', 1) == 0)
 					return 0;
 				/** @var ProductFournisseur $object */
 				if (empty($object->product_fourn_price_id))
