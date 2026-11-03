@@ -69,6 +69,23 @@ Code : GPL v3 (`COPYING`). Documentation : GFDL.
 - Modules MMI : `mmicommon`. **`mmicommon` doit être activé en premier.**
 - Modules cœur : `Product`.
 
+## Prérequis cœur (fork MMI)
+
+Ce module consomme des hooks ajoutés par le fork `19.0-mmi` :
+
+- `ObjectExtraFields` (`product/fournisseurs.php`)
+- `addMoreActionsButtons` (`compta/paiement/card.php`)
+- `doDisplayMoreInfos` (`commande/card.php`)
+- `formAddProductToDocumentCard` (`core/tpl/objectline_create.tpl.php`)
+- `formConfirm` (`projet/tasks/task.php`)
+- `printFieldListFilters` (`product/stock/replenish.php`)
+- `printFieldListSearchParam` (`projet/tasks.php`)
+- `printFieldListWhere` (`projet/tasks.php`)
+- `printFieldPreListTitle` (`projet/tasks.php`)
+
+Sur un cœur Dolibarr upstream non patché, ces hooks ne sont pas appelés. Référence : `.mmi-pm/docs/migration/prerequis-coeur-modules.md` et `.mmi-pm/docs/migration/coeur-19.0-mmi.md`.
+
+
 ## Installation
 
 1. Copier dans `htdocs/custom/mmiproduct`.
