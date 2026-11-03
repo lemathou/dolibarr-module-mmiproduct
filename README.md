@@ -60,5 +60,22 @@ Module Dolibarr (éditeur **iProspective / Mathieu Moulin**, GPL v3) qui étend 
 - Quelques traces de debug (`var_dump`) subsistent dans des pages encore en évolution (réappro, import concurrents) — à nettoyer une fois ces fonctionnalités stabilisées.
 - Code en cours de normalisation et de mise en compatibilité **Dolibarr v19 → v22** (branche `1653-dolibarr-19-to-22-clean-migration`).
 
+## Prérequis cœur (fork MMI)
+
+Ce module consomme des hooks ajoutés par le fork `19.0-mmi` :
+
+- `ObjectExtraFields` (`product/fournisseurs.php`)
+- `addMoreActionsButtons` (`compta/paiement/card.php`)
+- `doDisplayMoreInfos` (`commande/card.php`)
+- `formAddProductToDocumentCard` (`core/tpl/objectline_create.tpl.php`)
+- `formConfirm` (`projet/tasks/task.php`)
+- `printFieldListFilters` (`product/stock/replenish.php`)
+- `printFieldListSearchParam` (`projet/tasks.php`)
+- `printFieldListWhere` (`projet/tasks.php`)
+- `printFieldPreListTitle` (`projet/tasks.php`)
+
+Sur un cœur Dolibarr upstream non patché, ces hooks ne sont pas appelés. Référence : `.mmi-pm/docs/migration/prerequis-coeur-modules.md` et `.mmi-pm/docs/migration/coeur-19.0-mmi.md`.
+
+
 ## Licence
 Code : GPL v3 (`COPYING`). Documentation : GFDL.
