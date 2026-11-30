@@ -2,6 +2,9 @@
 
 Module Dolibarr d'iProspective. Historique reconstruit depuis git (non tagué — regroupé par thème ; branche d'intégration `19.0`).
 
+## Non publié — branche `4002-onglets-setup` (2026-11)
+- Page de configuration en 3 onglets : Général, Fournisseurs & prix, Stock & réappro (RM4002, moteur d'onglets de mmicommon RM4001). Aucun paramètre ajouté ni retiré ; les constantes créées à l'activation sont inchangées. Avec un mmicommon antérieur, la page reste affichée à plat.
+
 ## Non publié — branche `1653-dolibarr-19-to-22-clean-migration` (2026-06)
 - Documentation : `README.md` et `CHANGELOG.md` réels (remplacement du boilerplate ModuleBuilder), à jour de la v1.1.2 (réappro EOQ, empilement de coûts, produits PRO).
 - Libellés extrafields de coût différenciés en fr_FR (les 3 « Frais d'acheminement » identiques distingués) + ajoutés en en_US ; libellé `packaging_cost_price` ajouté.
