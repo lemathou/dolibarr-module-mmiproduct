@@ -67,3 +67,8 @@ Extrafield_product_packaging_cost_price = Packaging costs (product)
 Extrafield_product_shipping_cost_price = Shipping costs (product)
 Extrafield_product_supplier_shipping_price = Supplier shipping costs (manual)
 Extrafield_commande_fournisseur_shipping_price = Shipping costs (supplier order)
+
+# Setup page tabs (RM4002)
+MMIProductTabGeneral = General
+MMIProductTabSupplier = Suppliers & prices
+MMIProductTabStock = Stock & replenishment
