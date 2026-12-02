@@ -2,6 +2,9 @@
 
 Module Dolibarr d'iProspective. Historique reconstruit depuis git (non tagué — regroupé par thème ; branche d'intégration `19.0`).
 
+## Non publié — branche `3999-mmiproduct-alerte-email-au-passage-d-un-produit-en` (2026-12)
+- Alerte email au passage d'un produit en stock négatif dans un entrepôt (RM3999) : option `MMIPRODUCT_STOCK_NEGATIVE_ALERT` (désactivée par défaut) et destinataire `MMIPRODUCT_STOCK_NEGATIVE_ALERT_EMAIL_TO` (repli sur `MMIPRODUCT_ALERT_EMAIL_TO`), onglet Stock & réappro. Alerte seulement au passage de ≥ 0 à < 0, un email par requête, événement agenda `AC_MMI_STOCK_NEGATIVE` sur le produit ; envoi en fin de script, hors transaction, mouvements annulés ignorés ; ne bloque jamais le mouvement. Test : `test/functional/stock_negative_alert_test.php`.
+
 ## Non publié — branche `4002-onglets-setup` (2026-11)
 - Page de configuration en 3 onglets : Général, Fournisseurs & prix, Stock & réappro (RM4002, moteur d'onglets de mmicommon RM4001). Aucun paramètre ajouté ni retiré ; les constantes créées à l'activation sont inchangées. Avec un mmicommon antérieur, la page reste affichée à plat.
 

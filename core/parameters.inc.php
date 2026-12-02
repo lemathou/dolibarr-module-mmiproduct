@@ -68,6 +68,9 @@ $arrayofparameters = array(
 
 	'MMIPRODUCT_STOCK'=>array('type'=>'separator', 'enabled'=>1, 'tab'=>'stock'),
 	'MMIPRODUCT_STOCKMOVEMENTLIST_STOCK'=>array('type'=>'yesno','enabled'=>1, 'default'=>0),
+	// Alerte email au passage d'un produit/entrepôt en stock négatif — RM3999
+	'MMIPRODUCT_STOCK_NEGATIVE_ALERT'=>array('type'=>'yesno','enabled'=>1, 'default'=>0),
+	'MMIPRODUCT_STOCK_NEGATIVE_ALERT_EMAIL_TO'=>array('type'=>'string','enabled'=>1, 'default'=>''),
 
 	'MMIPRODUCT_PRICE_CONCURRENT'=>array('type'=>'separator', 'enabled'=>1, 'tab'=>'supplier'),
 	'MMIPRODUCT_PRICE_CONCURRENT_DAYS_MAX'=>array('type'=>'int','enabled'=>1, 'default'=>0),

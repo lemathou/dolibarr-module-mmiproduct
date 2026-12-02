@@ -207,3 +207,7 @@ MMIPRODUCT_REPLENISH_RESET_NO_SALES = Réappro : remettre à zéro les seuils de
 MMIProductTabGeneral = Général
 MMIProductTabSupplier = Fournisseurs & prix
 MMIProductTabStock = Stock & réappro
+
+# Alerte stock négatif (RM3999)
+MMIPRODUCT_STOCK_NEGATIVE_ALERT = Envoyer un email quand un produit passe en stock négatif dans un entrepôt (une seule alerte tant qu'il reste négatif)
+MMIPRODUCT_STOCK_NEGATIVE_ALERT_EMAIL_TO = Email destinataire des alertes de stock négatif (vide = email des alertes produit)
