@@ -26,12 +26,16 @@ class MMIProductApi extends MMI_PrestasyncApi_1_0
 	}
 
 	/**
-	 * Remove old DDM lots
+	 * Daily out of stock alert
+	 *
+	 * RM4044 : plus appelée par le cron (tâche planifiée Dolibarr MMIProductStockEmptyAlert).
+	 * Protégée : clé d'API exigée. L'URL était déclarée à tort « lot_ddm_old_remove/ ».
 	 *
 	 * @param array $request_data   Datas
 	 * @return int
 	 *
-	 * @url lot_ddm_old_remove/
+	 * @url stock_empty_alert/
+	 * @access protected
 	 */
 	function stock_empty_alert($request_data=[])
 	{

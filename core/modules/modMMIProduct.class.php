@@ -248,6 +248,22 @@ class modMMIProduct extends DolibarrModules
 				'test' => '$conf->mmiproduct->enabled',
 				'priority' => 50,
 			),
+			// RM4044 : alerte quotidienne des ruptures (remplace le curl vers l'API). Désactivée par défaut.
+			1 => array(
+				'label' => 'MMIProductStockEmptyAlert',
+				'jobtype' => 'method',
+				'class' => '/mmiproduct/class/mmiproduct_cron.class.php',
+				'objectname' => 'MMIProduct_Cron',
+				'method' => 'stockEmptyAlert',
+				'parameters' => '',
+				'comment' => 'Email des produits tombés en rupture dans les dernières 24 h (MMIPRODUCT_ALERT_EMAIL_TO)',
+				'frequency' => 1,
+				'unitfrequency' => 86400,
+				'datestart' => strtotime('today 02:10'),
+				'status' => 0,
+				'test' => 'isModEnabled("mmiproduct")',
+				'priority' => 50,
+			),
 		);
 
 		// Permissions provided by this module
