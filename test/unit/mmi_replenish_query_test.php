@@ -73,17 +73,19 @@ check('reset : ne touche que les produits ayant des seuils', strpos($r, 'AND (p.
 $r = squash($Q::buildResetQuery([], []));
 check('reset : sans produit calculé, pas de NOT IN', strpos($r, 'NOT IN') === false);
 
-// --- régularité des ventes (RM4137)
+// --- régularité des ventes (RM4137) : indice de dispersion σ² ÷ d
 $r = $Q::regularity(2.0, 1.0);
-check('régularité : σd 1 pour 2 ventes/jour → 0,5, régulier', $r['cv'] === 0.5 && $r['class'] === 'regulier');
-$r = $Q::regularity(2.0, 2.0);
-check('régularité : cv 1 (borne incluse) → irrégulier', $r['cv'] === 1.0 && $r['class'] === 'irregulier');
-$r = $Q::regularity(0.5, 1.0);
-check('régularité : cv 2 (borne incluse) → très irrégulier', $r['cv'] === 2.0 && $r['class'] === 'tres_irregulier');
+check('régularité : σd 1 pour 2 ventes/jour → 0,5, régulier', $r['index'] === 0.5 && $r['class'] === 'regulier');
+$r = $Q::regularity(0.3, 0.55);
+check('régularité : petit volume au fil de l\'eau (0,3/j, σ 0,55 ≈ Poisson) → régulier, pas pénalisé', $r['index'] < 1.5 && $r['class'] === 'regulier', (string) $r['index']);
+$r = $Q::regularity(2.0, sqrt(3.0));
+check('régularité : indice 1,5 (borne incluse) → irrégulier', $r['index'] === 1.5 && $r['class'] === 'irregulier', (string) $r['index']);
+$r = $Q::regularity(1.0, sqrt(3.0));
+check('régularité : indice 3 (borne incluse) → par à-coups', $r['index'] === 3.0 && $r['class'] === 'a_coups', (string) $r['index']);
 $r = $Q::regularity(0, 0);
-check('régularité : sans vente → pas de coefficient', $r['cv'] === null && $r['class'] === '');
+check('régularité : sans vente → pas d\'indice', $r['index'] === null && $r['class'] === '');
 $r = $Q::regularity(3, null);
-check('régularité : écart-type inconnu → pas de coefficient', $r['cv'] === null);
+check('régularité : écart-type inconnu → pas d\'indice', $r['index'] === null);
 
 echo "\n$n test(s), $fail échec(s)\n";
 exit($fail ? 1 : 0);

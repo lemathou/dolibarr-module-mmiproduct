@@ -277,7 +277,7 @@ $fields = [
 	'sigma_d' => ['label'=>'σd', 'desc'=>'Dispersion Vente moyenne'],
 	'freq' => ['label'=>'freq', 'desc'=>'Fréquence vente moyenne'],
 	'sigma_corrected' => ['label'=>'σfix', 'desc'=>'Dispersion Vente moyenne corrigée'],
-	'cv' => ['label'=>'Régularité', 'desc'=>'Coefficient de variation des ventes (σd ÷ d), comparable d\'un produit à l\'autre : régulier < 1, irrégulier de 1 à 2, très irrégulier ≥ 2 (RM4137)', 'sortable'=>true],
+	'dispersion' => ['label'=>'Régularité', 'desc'=>'Indice de dispersion des ventes (σd² ÷ d) : ≈ 1 pour des ventes au fil de l\'eau, quel que soit le volume ; régulier < 1,5, irrégulier de 1,5 à 3, par à-coups ≥ 3 (grosses commandes, promotions) (RM4137)', 'sortable'=>true],
 
 	'L' => ['label'=>'L', 'desc'=>'Délai de réception commande fournisseur', 'sortable'=>true],
 	'T' => ['label'=>'T', 'desc'=>'Délai entre deux commandes fournisseur', 'sortable'=>true],
@@ -310,9 +310,9 @@ if ($resql) {
 
 		// Régularité des ventes (RM4137) : triable par la valeur, -1 pour les produits sans vente (en fin de tri).
 		$reg = mmi_replenish_query::regularity($row->d, $row->sigma_d);
-		$row->cv = $reg['cv'] === null ? -1 : $reg['cv'];
-		$row->cv_class = $reg['class'];
-		$row->cv_label = $reg['label'];
+		$row->dispersion = $reg['index'] === null ? -1 : $reg['index'];
+		$row->dispersion_class = $reg['class'];
+		$row->dispersion_label = $reg['label'];
 
 		// Paquets à commander
 		if ($row->stock_theo >= $row->order_qty) {
@@ -468,10 +468,10 @@ if (!empty($list)) {
 		echo '<td align="right">'.round($row->sigma_d, 2).'</td>';
 		echo '<td align="right">'.round($row->freq, 2).'</td>';
 		echo '<td align="right">'.round($row->sigma_corrected, 2).'</td>';
-		$cv_badge = array('regulier' => 'status4', 'irregulier' => 'status1', 'tres_irregulier' => 'status8');
-		echo '<td align="right" class="nowraponall">'.($row->cv_class !== ''
-			? round($row->cv, 2).' '.dolGetBadge($row->cv_label, '', $cv_badge[$row->cv_class])
-			: '<span class="opacitymedium">'.$row->cv_label.'</span>').'</td>';
+		$disp_badge = array('regulier' => 'status4', 'irregulier' => 'status1', 'a_coups' => 'status8');
+		echo '<td align="right" class="nowraponall">'.($row->dispersion_class !== ''
+			? round($row->dispersion, 2).' '.dolGetBadge($row->dispersion_label, '', $disp_badge[$row->dispersion_class])
+			: '<span class="opacitymedium">'.$row->dispersion_label.'</span>').'</td>';
 
 		echo '<td align="right">'.round($row->L, 2).'</td>';
 		echo '<td align="right">'.round($row->T, 2).'</td>';

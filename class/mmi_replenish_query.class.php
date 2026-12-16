@@ -294,33 +294,39 @@ class mmi_replenish_query
 			.(count($ids) ? ' AND p.rowid NOT IN ('.implode(',', $ids).')' : '');
 	}
 
-	/** Seuils du coefficient de variation des ventes journalières (RM4137). */
-	const CV_IRREGULAR = 1.0;
-	const CV_VERY_IRREGULAR = 2.0;
+	/** Seuils de l'indice de dispersion des ventes journalières (RM4137), calés sur les ventes réelles
+	 *  (décembre 2026 : médiane 1,2 ; 59 % sous 1,5 ; 13 % à 3 et plus). */
+	const DISPERSION_IRREGULAR = 1.5;
+	const DISPERSION_LUMPY = 3.0;
 
 	/**
-	 * Régularité des ventes d'un produit (RM4137) : coefficient de variation = écart-type des ventes
-	 * journalières ÷ vente moyenne, sur la même base que σd (jours en stock). Sans unité, donc
-	 * comparable d'un produit à l'autre, contrairement à σd. PURE.
+	 * Régularité des ventes d'un produit (RM4137) : indice de dispersion = variance ÷ moyenne des ventes
+	 * journalières (σd² ÷ d), sur la même base que σd (jours en stock).
+	 *
+	 * Pourquoi pas σd ÷ d : pour un produit vendu à l'unité de temps en temps, la variation d'un jour à
+	 * l'autre est forcément forte (≈ 1/√d) même si les ventes tombent au fil de l'eau ; ce rapport
+	 * classait 87 % du catalogue « très irrégulier ». L'indice de dispersion vaut ≈ 1 pour des ventes au
+	 * fil de l'eau, quel que soit le volume, et monte quand le produit part par à-coups (grosses
+	 * commandes, promotions). PURE.
 	 *
 	 * @param  float|null $d     Vente moyenne par jour
 	 * @param  float|null $sigma Écart-type des ventes par jour (σd)
-	 * @return array             array('cv' => float|null, 'class' => 'regulier'|'irregulier'|'tres_irregulier'|'',
-	 *                           'label' => libellé) ; cv null sans vente
+	 * @return array             array('index' => float|null, 'class' => 'regulier'|'irregulier'|'a_coups'|'',
+	 *                           'label' => libellé) ; index null sans vente
 	 */
 	public static function regularity($d, $sigma)
 	{
 		$d = (float) $d;
 		if ($d <= 0 || $sigma === null) {
-			return array('cv' => null, 'class' => '', 'label' => 'sans vente');
+			return array('index' => null, 'class' => '', 'label' => 'sans vente');
 		}
-		$cv = round(((float) $sigma) / $d, 2);
-		if ($cv >= self::CV_VERY_IRREGULAR) {
-			return array('cv' => $cv, 'class' => 'tres_irregulier', 'label' => 'très irrégulier');
+		$index = round(((float) $sigma) * ((float) $sigma) / $d, 2);
+		if ($index >= self::DISPERSION_LUMPY) {
+			return array('index' => $index, 'class' => 'a_coups', 'label' => 'par à-coups');
 		}
-		if ($cv >= self::CV_IRREGULAR) {
-			return array('cv' => $cv, 'class' => 'irregulier', 'label' => 'irrégulier');
+		if ($index >= self::DISPERSION_IRREGULAR) {
+			return array('index' => $index, 'class' => 'irregulier', 'label' => 'irrégulier');
 		}
-		return array('cv' => $cv, 'class' => 'regulier', 'label' => 'régulier');
+		return array('index' => $index, 'class' => 'regulier', 'label' => 'régulier');
 	}
 }
