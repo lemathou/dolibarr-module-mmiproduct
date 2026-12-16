@@ -73,5 +73,17 @@ check('reset : ne touche que les produits ayant des seuils', strpos($r, 'AND (p.
 $r = squash($Q::buildResetQuery([], []));
 check('reset : sans produit calculé, pas de NOT IN', strpos($r, 'NOT IN') === false);
 
+// --- régularité des ventes (RM4137)
+$r = $Q::regularity(2.0, 1.0);
+check('régularité : σd 1 pour 2 ventes/jour → 0,5, régulier', $r['cv'] === 0.5 && $r['class'] === 'regulier');
+$r = $Q::regularity(2.0, 2.0);
+check('régularité : cv 1 (borne incluse) → irrégulier', $r['cv'] === 1.0 && $r['class'] === 'irregulier');
+$r = $Q::regularity(0.5, 1.0);
+check('régularité : cv 2 (borne incluse) → très irrégulier', $r['cv'] === 2.0 && $r['class'] === 'tres_irregulier');
+$r = $Q::regularity(0, 0);
+check('régularité : sans vente → pas de coefficient', $r['cv'] === null && $r['class'] === '');
+$r = $Q::regularity(3, null);
+check('régularité : écart-type inconnu → pas de coefficient', $r['cv'] === null);
+
 echo "\n$n test(s), $fail échec(s)\n";
 exit($fail ? 1 : 0);

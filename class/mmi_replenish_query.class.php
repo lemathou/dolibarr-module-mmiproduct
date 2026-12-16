@@ -293,4 +293,34 @@ class mmi_replenish_query
 			.' AND (p.seuil_stock_alerte > 0 OR p.desiredstock > 0)'
 			.(count($ids) ? ' AND p.rowid NOT IN ('.implode(',', $ids).')' : '');
 	}
+
+	/** Seuils du coefficient de variation des ventes journalières (RM4137). */
+	const CV_IRREGULAR = 1.0;
+	const CV_VERY_IRREGULAR = 2.0;
+
+	/**
+	 * Régularité des ventes d'un produit (RM4137) : coefficient de variation = écart-type des ventes
+	 * journalières ÷ vente moyenne, sur la même base que σd (jours en stock). Sans unité, donc
+	 * comparable d'un produit à l'autre, contrairement à σd. PURE.
+	 *
+	 * @param  float|null $d     Vente moyenne par jour
+	 * @param  float|null $sigma Écart-type des ventes par jour (σd)
+	 * @return array             array('cv' => float|null, 'class' => 'regulier'|'irregulier'|'tres_irregulier'|'',
+	 *                           'label' => libellé) ; cv null sans vente
+	 */
+	public static function regularity($d, $sigma)
+	{
+		$d = (float) $d;
+		if ($d <= 0 || $sigma === null) {
+			return array('cv' => null, 'class' => '', 'label' => 'sans vente');
+		}
+		$cv = round(((float) $sigma) / $d, 2);
+		if ($cv >= self::CV_VERY_IRREGULAR) {
+			return array('cv' => $cv, 'class' => 'tres_irregulier', 'label' => 'très irrégulier');
+		}
+		if ($cv >= self::CV_IRREGULAR) {
+			return array('cv' => $cv, 'class' => 'irregulier', 'label' => 'irrégulier');
+		}
+		return array('cv' => $cv, 'class' => 'regulier', 'label' => 'régulier');
+	}
 }
