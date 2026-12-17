@@ -26,7 +26,7 @@ Module Dolibarr (éditeur **iProspective / Mathieu Moulin**, GPL v3) qui étend 
 - 🟥 **Limitation connue** : selon l'historique de déploiement, les tables `llx_product_competitor*` peuvent ne pas être créées en base si la migration SQL n'a pas tourné.
 
 ### 4. Réapprovisionnement (menu Produits ▸ Stock)
-- Pages : `replenish.php` (liste de réappro + alertes), `replenish_fourn.php` (analyse réappro par fournisseur — calcul EOQ : stock de sécurité, point de commande, quantité à commander), `replenish_product_pro.php`, `replenish_refresh.php`, `replenish_note_ajax.php`, `product_reappro.php`. Logique dans `class/mmi_product_replenish.class.php`.
+- Pages : `replenish.php` (liste de réappro + alertes), `replenish_fourn.php` (analyse réappro par fournisseur — calcul EOQ : stock de sécurité, point de commande, quantité à commander), `replenish_product_pro.php`, `replenish_refresh.php`, `replenish_note_ajax.php`. Logique dans `class/mmi_product_replenish.class.php`.
 - Extrafields produit : `replenish_batch_ddm_delay`, `replenish_service_level` (90/95/97.5/99 %), `replenish_analysis_days`, `replenish_safety_stock` (+ `supplier_ref`, `fk_soc_fournisseur`, `supplier_packaging`, `replenish_note` sur `societe`).
 - Recalcul auto hebdo des stats + override manuel ; niveau de service différencié par segment.
 - Hooks `stockreplenishlist`, `stockmovementlist`.
