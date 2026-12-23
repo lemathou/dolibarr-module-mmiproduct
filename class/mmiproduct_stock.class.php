@@ -186,7 +186,7 @@ public function stock_empty_alert($type='daily')
 	$email_from = !empty($conf->global->MMIPRODUCT_ALERT_EMAIL_FROM) ?$conf->global->MMIPRODUCT_ALERT_EMAIL_FROM :$conf->global->MAIN_MAIL_EMAIL_FROM;
 	$email_to = !empty($conf->global->MMIPRODUCT_ALERT_EMAIL_TO) ?$conf->global->MMIPRODUCT_ALERT_EMAIL_TO :'';
 	if (empty($email_to))
-		return;
+		return -1;
 
 	// Produits à 0 avec un mouvement de stock de moins de 24h.
 	$sql = 'SELECT DISTINCT p.ref, p.label
@@ -211,6 +211,8 @@ public function stock_empty_alert($type='daily')
 			$email_message,
 			'From: '.$email_from."\n".'Content-Type: text/plain; charset=UTF-8'."\n");
 	}
+
+	return count($list);
 }
 
 }

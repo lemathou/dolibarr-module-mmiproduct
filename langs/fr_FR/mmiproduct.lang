@@ -202,3 +202,12 @@ MMIProductSwitchSupplierConfirm = Les prix d'achat de ce fournisseur (%s ligne(s
 MMIPRODUCT_REPLENISH_MIN_STOCK_DAYS = Réappro : plancher (jours) du dénominateur de la demande journalière (défaut 30) — évite d'extrapoler la demande d'un produit en rupture
 MMIPRODUCT_REPLENISH_RESET_NO_SALES = Réappro : remettre à zéro les seuils des produits sans vente sur la fenêtre d'analyse (hors « ajustés manuellement » ; sauté si les stats ont plus de 7 jours)
 
+
+# Onglets de la page de configuration (RM4002)
+MMIProductTabGeneral = Général
+MMIProductTabSupplier = Fournisseurs & prix
+MMIProductTabStock = Stock & réappro
+
+# Alerte stock négatif (RM3999)
+MMIPRODUCT_STOCK_NEGATIVE_ALERT = Envoyer un email quand un produit passe en stock négatif dans un entrepôt (une seule alerte tant qu'il reste négatif)
+MMIPRODUCT_STOCK_NEGATIVE_ALERT_EMAIL_TO = Email destinataire des alertes de stock négatif (vide = email des alertes produit)
