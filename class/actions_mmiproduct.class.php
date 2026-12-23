@@ -21,6 +21,7 @@ dol_include_once('custom/mmicommon/class/mmi_actions.class.php');
 dol_include_once('custom/mmiproduct/class/mmiproduct_price.class.php');
 dol_include_once('custom/mmiproduct/class/mmiproduct_margin.class.php');
 dol_include_once('custom/mmiproduct/class/mmi_supplier_switch.class.php');
+dol_include_once('custom/mmiproduct/class/mmi_stock_movement_history.class.php');
 
 /**
  * Class ActionsSfyCustom
@@ -589,7 +590,7 @@ class ActionsMMIProduct extends MMI_Actions_1_0
     
         if ($this->in_context($parameters, 'stockmovementlist')) {
 			if ($conf->global->MMIPRODUCT_STOCKMOVEMENTLIST_STOCK) {
-				$print = '<td>Stock réel</td>';
+				$print = '<td class="right">Stock réel après mvt</td>';
 			}
         }
         elseif ($this->in_context($parameters, 'stockreplenishlist')) {
@@ -615,16 +616,26 @@ class ActionsMMIProduct extends MMI_Actions_1_0
     {
 		global $conf, $user;
 
-		static $stocks = [];
 
         $error = 0; // Error counter
         $print = '';
     
         if ($this->in_context($parameters, 'stockmovementlist')) {
 			if ($conf->global->MMIPRODUCT_STOCKMOVEMENTLIST_STOCK) {
+				// RM3617 — stock du produit dans l'entrepôt après le mouvement, calculé sur tout
+				// l'historique (indépendant du tri, de la pagination et des filtres de la liste),
+				// + stock du lot en complément pour un produit à lots.
 				$obj = $parameters['obj'];
-				$stocks[$obj->entrepot_id][$obj->rowid][$obj->batch] += $obj->qty;
-				$print = '<td class="right">'.$stocks[$obj->entrepot_id][$obj->rowid][$obj->batch].'</td>';
+				$history = MMI_Stock_Movement_History::forProductWarehouse($this->db, $obj->rowid, $obj->entrepot_id);
+				$row = $history[(int) $obj->mid] ?? null;
+				$cell = '';
+				if ($row !== null) {
+					$cell = MMI_Stock_Movement_History::format($row['stock']);
+					if (!empty($obj->tobatch) && (string) $obj->batch !== '') {
+						$cell .= ' <span class="opacitymedium small nowraponall">(lot '.dol_escape_htmltag($obj->batch).' : '.MMI_Stock_Movement_History::format($row['batch_stock']).')</span>';
+					}
+				}
+				$print = '<td class="right nowraponall">'.$cell.'</td>';
 			}
         }
         elseif ($this->in_context($parameters, 'stockreplenishlist')) {
