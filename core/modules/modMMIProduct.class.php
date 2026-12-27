@@ -189,7 +189,7 @@ class modMMIProduct extends DolibarrModules
 		$this->tabs = array();
 		$this->tabs[] = array('data'=>'product:+pricemargin:Calcul Prix et Marge:mmiproduct@mmiproduct:$conf->global->MMIPRODUCT_PRICEMARGIN && $user->rights->mmiproduct->pricemargin->view:custom/mmiproduct/pricemargin.php?id=__ID__');
 		$this->tabs[] = array('data'=>'product:+concurrents:Prix concurrents:mmiproduct@mmiproduct:$conf->global->MMIPRODUCT_PRICEMARGIN && $user->rights->mmiproduct->pricemargin->view:custom/mmiproduct/concurrents.php?id=__ID__');
-		$this->tabs[] = array('data'=>'product:+reappro:Réappro fournisseur:mmiproduct@mmiproduct:$conf->global->MMI_PRODUCT_REPLENISH_AUTOCALC && $user->rights->mmiproduct->view:custom/mmiproduct/product_reappro.php?id=__ID__');
+		// RM1855 : onglet « Réappro fournisseur » retiré (product_reappro.php appelait une classe inexistante)
 		// Example:
 		// $this->tabs[] = array('data'=>'objecttype:+tabname1:Title1:mylangfile@mmiproduct:$user->rights->mmiproduct->read:/mmiproduct/mynewtab1.php?id=__ID__');  					// To add a new tab identified by code tabname1
 		// $this->tabs[] = array('data'=>'objecttype:+tabname2:SUBSTITUTION_Title2:mylangfile@mmiproduct:$user->rights->othermodule->read:/mmiproduct/mynewtab2.php?id=__ID__',  	// To add another new tab identified by code tabname2. Label will be result of calling all substitution functions on 'Title2' key.
@@ -246,6 +246,22 @@ class modMMIProduct extends DolibarrModules
 				'unitfrequency' => 604800,	// hebdomadaire
 				'status' => 0,				// désactivé par défaut : à activer manuellement après validation
 				'test' => '$conf->mmiproduct->enabled',
+				'priority' => 50,
+			),
+			// RM4044 : alerte quotidienne des ruptures (remplace le curl vers l'API). Désactivée par défaut.
+			1 => array(
+				'label' => 'MMIProductStockEmptyAlert',
+				'jobtype' => 'method',
+				'class' => '/mmiproduct/class/mmiproduct_cron.class.php',
+				'objectname' => 'MMIProduct_Cron',
+				'method' => 'stockEmptyAlert',
+				'parameters' => '',
+				'comment' => 'Email des produits tombés en rupture dans les dernières 24 h (MMIPRODUCT_ALERT_EMAIL_TO)',
+				'frequency' => 1,
+				'unitfrequency' => 86400,
+				'datestart' => strtotime('today 02:10'),
+				'status' => 0,
+				'test' => 'isModEnabled("mmiproduct")',
 				'priority' => 50,
 			),
 		);
