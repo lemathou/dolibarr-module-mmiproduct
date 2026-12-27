@@ -11,6 +11,7 @@ $arrayofparametertabs = array(
 
 // Parameters
 $arrayofparameters = array(
+	'MMI_PRODUCT_SUPPLIER_LIST_BARCODE'=>array('type'=>'yesno', 'enabled'=>1, 'default'=>1),
 	// Champs supplémentaires
 	'MMIPRODUCT_FIELDS'=>array('type'=>'separator', 'enabled'=>1, 'tab'=>'general'),
 	'MMIPRODUCT_FIELD_COMPOSED'=>array('type'=>'yesno', 'enabled'=>1, 'default'=>0),
